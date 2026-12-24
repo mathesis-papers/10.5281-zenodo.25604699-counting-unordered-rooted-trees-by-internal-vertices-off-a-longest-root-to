@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Counting unordered rooted trees by internal vertices off a longest root-to-leaf path. Extending Ma and Zhang's proof of Wu's conjectures},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Tree enumeration; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Counting unordered rooted trees by internal vertices\\off a longest root-to-leaf path\\[3pt]\large Extending Ma and Zhang's proof of Wu's conjectures}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+By separating the tallest child subtree, we extend Ma and Zhang's proof (28 November 2026, Corollary~2~\cite{mz}) of Wu's generating function and recurrence conjectures for OEIS A358587 (revision 14, Formula, 15 April 2024) from one internal vertex off a longest root-to-leaf path to any fixed number $d\ge0$. For each fixed $d$, the joint series by size and internal count is rational. Weighting each internal vertex by $y>0$ gives a pole of order $d+1$ at $1/(1+y)$. At $y=1$ the number of unordered rooted trees of size $n$ in this class is asymptotic to $2^n n^d/(4^{d+1}d!)$.
+\end{abstract}
+
+\section{How far can the tree branch?}
+We count finite unordered rooted trees up to root-preserving isomorphism. Height $h$ counts vertices on a longest root-to-leaf path. Of the $k$ internal vertices (those with children), exactly $h-1$ lie on this path. Thus $d=k-h+1$ counts the internal vertices outside it, independently of the path chosen. Fixing $d$ gives a rational series and an asymptotic count even when $h$ and $k$ grow.
+
+The case $d=1$ is Gus Wiseman's entry A358587~\cite{oeis}, \emph{Number of $n$-node rooted trees of height equal to the number of internal (non-leaf) nodes.} For this count $a(n)$, Chai Wah Wu's \emph{Conjectures} in the Formula block read
+\begin{quote}\small
+\verb|a(n) = 5*a(n-1) - 7*a(n-2) - a(n-3) + 8*a(n-4) - 4*a(n-5) for n > 7.|\\
+\verb|G.f.: x^5*(x^2 - x + 1)/((x - 1)^2*(x + 1)*(2*x - 1)^2).|
+\end{quote}
+Ma and Zhang~\cite[p.~2, Corollary~2]{mz} count leaf attachments to a fork for each fixed $k$. VestigeClub~\cite{oma} derives both unordered formulas using sorted forests. Ma and Zhang~\cite[Theorem~1]{mz} treat the ordered case. For larger $d$ the shapes vary, but ties for the tallest branch occur only at bounded height.
+
+\begin{theorem}\label{t}
+Fix an integer $d\ge0$. Let $b_d(n,k)$ count isomorphism classes of unordered rooted trees on $n$ vertices with $k$ internal vertices and exactly $d$ of them outside a longest root-to-leaf path. Then $F_d(x,y)=\sum_{n\ge1,k\ge0}b_d(n,k)x^ny^k$ is rational. For any fixed real $y>0$, put $\rho=1/(1+y)$ and $c=\rho(1-\rho)$. The only pole of $F_d(x,y)$ in $|x|<1$ is at $\rho$, of order $d+1$, and
+\[
+\lim_{x\to\rho}(1-x/\rho)^{d+1}F_d(x,y)=c^{d+1},
+\qquad \sum_{k\ge0}b_d(n,k)y^k\sim c^{d+1}\rho^{-n}\frac{n^d}{d!}\quad(n\to\infty).
+\]
+\end{theorem}
+
+\section{Separating the tallest subtree}
+\begin{proof}
+Write $z=xy$, the weight of an internal vertex. A leaf has weight $x$. Let $T_{d,h}$ be the height-$h$ part of $F_d$ and $M_j$ the series for unordered forests with $j$ internal vertices in total, including the empty forest for $j=0$. In particular
+\[
+M_0=\frac1{1-x},\qquad M_1=\frac{zx}{(1-x)^2}.
+\]
+Indeed a forest with one internal vertex consists of one star with at least one leaf and an arbitrary number of isolated vertices.
+
+\emph{Bounded heights.} Fixing $d,h$ fixes $k=h-1+d$. The singleton contributes $x$. For $k>0$, prune all leaves at once as in~\cite[pp.~1--2]{mz}. Only finitely many rooted shapes on $k$ vertices remain possible. Restore the leaves by attaching a positive number at each tip and any number elsewhere. Each deepest tip gains a leaf, so the height increases by one. Isomorphisms restrict to the pruned shape, and a shape isomorphism preserving the multiplicities extends by matching leaves.
+
+By Burnside's lemma we average over rooted automorphisms of the shape, counting the assignments each fixes. Each orbit contributes once since its size times a stabilizer size equals the group order. A cycle of length $r$ has constant multiplicity and contributes $x^r/(1-x^r)$ for tips and $1/(1-x^r)$ otherwise. Multiplying these factors by $z^k$ gives only roots of unity as possible poles. This proves rationality for $T_{d,h}$ and also for $M_j$, since adjoining a root to a nonempty forest gives a tree with $j+1$ internal vertices and adds a factor $z$.
+
+\emph{The tallest subtree.} If $h\ge d+3$, a child subtree of height $h-1$ has at least $h-2>d$ internal vertices. Two such subtrees would leave more than $d$ internal vertices outside any longest root-to-leaf path. The bound is sharp. Two paths of $d+1$ vertices each below a common root give a tie at height $d+2$ with exactly $d$ internal vertices off either path.
+
+For $h\ge d+3$ the other child subtrees form a forest with $j\le d$ internal vertices, leaving $d-j$ off the path in the tallest subtree. Conversely each component of any such forest has height at most $j+1<h-1$, so the tallest subtree is uniquely recoverable. Thus for $h\ge d+3$
+\begin{equation}\label{step}
+T_{d,h}=z\sum_{j=0}^d M_j T_{d-j,h-1}.
+\end{equation}
+Write $P_{i,r}=\sum_{h=1}^r T_{i,h}$. Summing~\eqref{step} and separating $j=0$ gives
+\begin{equation}\label{sum}
+(1-zM_0)F_d=P_{d,d+2}-zM_0P_{d,d+1}
+  + z\sum_{j=1}^d M_j(F_{d-j}-P_{d-j,d+1}).
+\end{equation}
+All sums are coefficientwise finite in $x$. Induction on $d$ gives rationality.
+
+For $d=0$, $T_{0,1}=x$ and $T_{0,2}=zx/(1-x)$, so~\eqref{sum} gives $F_0=x+zx/(1-x-z)$. The case $y=1$ is also implicit in VestigeClub~\cite[lines 604--615, 836--840]{oma}. Indeed $F_0(x,1)=x(1+L+S)$, where $L$ counts nonempty forests of leaves and $S$ counts a single nonleaf tree with all internal vertices on one path together with any isolated leaves. There $(1-x)L=x$ and $(1-x)(1-2x)S=x^2$.
+
+Fix $y>0$. Since $1-zM_0=(1-x/\rho)/(1-x)$, induction in~\eqref{sum} allows no poles except $\rho$ and roots of unity. The scaled limit for $F_0$ is $y\rho^2=c$. For $d\ge1$, only $j=1$ on the right has pole order $d$ at $\rho$. Dividing by $1-zM_0$ raises the order by one and multiplies the preceding scaled limit by
+$z(1-x)M_1=z^2x/(1-x)$ evaluated at $x=\rho$. There $z=1-\rho$, so the multiplier is again $c>0$.
+
+In partial fractions the leading term contributes $c^{d+1}\rho^{-n}\binom{n+d}{d}$. Lower orders at $\rho$ give smaller powers of $n$ times $\rho^{-n}$, and poles on the unit circle contribute at most polynomial growth. Setting $y=1$ gives $\rho=1/2$ and $c=1/4$.
+\end{proof}
+
+
+\section{Wu's formulas}
+\begin{corollary}[Ma and Zhang~\cite{mz}, Corollary~2, with the internal count marked]
+Let $a(n,k)$ count unordered rooted tree classes on $n$ vertices with $k$ internal vertices and a longest root-to-leaf path of $k$ vertices. Put $a(n)=\sum_k a(n,k)$, $a(0)=0$ and $z=xy$. Then
+\begin{align}
+\sum_{n,k\ge0}a(n,k)x^ny^k
+&=\frac{z^3x^2}{(1-x-z)(1-x)(1-x^2)}
+ +\frac{z^4x^2}{(1-x)^2(1-x-z)^2},\label{bi}\\
+\sum_{n\ge0}a(n)x^n
+&=\frac{x^5(x^2-x+1)}{(1-x)^2(1+x)(1-2x)^2}.\label{gf}
+\end{align}
+The first seven values starting at $n=1$ are $0,0,0,0,1,4,14$. For every integer $n>7$,
+\[
+a(n)=5a(n-1)-7a(n-2)-a(n-3)+8a(n-4)-4a(n-5).
+\]
+\end{corollary}
+\begin{proof}
+Here $d=1$. Heights one and two are impossible. At height three the root has two internal children, each the centre of a star. As in~\cite[p.~2]{mz}, the two positive leaf counts form an unordered pair $p,p+q$ with $p\ge1$, $q\ge0$. Summing $x^{2p+q}$ and allowing any number of leaves at the root gives $T_{1,3}=z^3x^2/((1-x)^2(1-x^2))$. Now~\eqref{sum} reads
+\[
+(1-zM_0)F_1=T_{1,3}+zM_1(F_0-x-zx/(1-x)).
+\]
+The parenthesis on the right is $z^2x/((1-x)(1-x-z))$, giving~\eqref{bi}. This also sums the fixed-$k$ contributions in~\cite[Corollary~2]{mz}. At $y=1$ the numerators over the denominator of~\eqref{gf} add to $x^5(1-2x)+x^6(1+x)$. The denominator expands to $1-5x+7x^2+x^3-8x^4+4x^5$. Comparing coefficients through degree seven gives the initial values, and the numerator vanishes in every higher degree.
+\end{proof}
+
+\paragraph{Verification.}
+The Lean declaration \href{https://github.com/the-omega-institute/trureturing/blob/cd297835c8f120bd3243a281614c8ea8eb2c141f/D5/S3/Combinatorics/UnorderedTrees/A358587.lean#L271-L283}{\texttt{A358587.result}} identifies the finite class count and proves~\eqref{gf}, the initial values and the recurrence. Theorem~\ref{t} and~\eqref{bi} have written proofs above. Direct enumeration through 12 vertices checks~\eqref{step} and~\eqref{bi}. The recurrence agrees with Howroyd's table~\cite{table} through 200 vertices.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} Gus Wiseman, \emph{Number of $n$-node rooted trees of height equal to the number of internal (non-leaf) nodes.} \href{https://oeis.org/A358587/internal}{OEIS A358587}, 23 November 2022, revision 14. Formula by Chai Wah Wu, 15 April 2024.
+\bibitem{mz} Haobo Ma and Wenlin Zhang, \emph{Wu's unordered tree-height conjectures and the Hyatt--Remmel count}, Zenodo, 28 November 2026. \url{https://doi.org/10.5281/zenodo.24636936}.
+\bibitem{oma} VestigeClub, \emph{OEIS A358587: proof of Chai Wah Wu's recurrence and generating function}, 28 November 2026,
+\href{https://github.com/lefttosolve2/open-math-agents/blob/fa563583c0605a6156a100cce7005e50c1109d5c/proofs/oeis-a358587.lean#L945-L953}{\texttt{OMA.solution}}.
+\bibitem{table} Andrew Howroyd, \href{https://oeis.org/A358587/b358587.txt}{\emph{Table of $n$, $a(n)$ for $n=1..200$}}, OEIS A358587, 1 January 2023.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

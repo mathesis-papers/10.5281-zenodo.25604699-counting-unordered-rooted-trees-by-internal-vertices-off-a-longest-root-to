@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Counting unordered rooted trees by internal vertices off a longest root-to-leaf path. Extending Ma and Zhang's proof of Wu's conjectures"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-24"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/oeis-a358587-unordered-rooted-trees?version=1"
+license: "CC-BY-4.0"

@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 65564,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "fc049266addb44d0fb52832ac3dc5194d829cb6db7fc4f9d1cd1941637f766b4",
+      "sha256": "fc049266addb44d0fb52832ac3dc5194d829cb6db7fc4f9d1cd1941637f766b4"
+    },
+    "source": {
+      "bytes": 9065,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "f50c8e570231bb743cfc4ab39434ddd6ec8d5378ccf316c7a5b3d5dcd9fc58cb",
+      "sha256": "f50c8e570231bb743cfc4ab39434ddd6ec8d5378ccf316c7a5b3d5dcd9fc58cb"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "By separating the tallest child subtree, we extend Ma and Zhang's proof (28 November 2026, Corollary 2) of Wu's generating function and recurrence conjectures for OEIS A358587 (revision 14, Formula, 15 April 2024) from one internal vertex off a longest root-to-leaf path to any fixed number d ≥ 0. For each fixed d, the joint series by size and internal count is rational. Weighting each internal vertex by y>0 gives a pole of order d+1 at 1/(1+y). At y=1 the number of unordered rooted trees of size n in this class is asymptotic to 2^n n^d/(4^{d+1}d!).",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "cd297835c8f120bd3243a281614c8ea8eb2c141f",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/cd297835c8f120bd3243a281614c8ea8eb2c141f/D5/S3/Combinatorics/UnorderedTrees/A358587.lean#L271"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 65564,
+      "sha256": "fc049266addb44d0fb52832ac3dc5194d829cb6db7fc4f9d1cd1941637f766b4",
+      "url": "/api/v1/collected-papers/oeis-a358587-unordered-rooted-trees/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-24T15:10:21.706432145Z",
+    "record": "oeis-a358587-unordered-rooted-trees",
+    "repository_name": "10.5281-zenodo.25604699-counting-unordered-rooted-trees-by-internal-vertices-off-a-longest-root-to",
+    "source": {
+      "bytes": 9065,
+      "sha256": "f50c8e570231bb743cfc4ab39434ddd6ec8d5378ccf316c7a5b3d5dcd9fc58cb",
+      "url": "/api/v1/collected-papers/oeis-a358587-unordered-rooted-trees/files/source?version=1"
+    },
+    "title": "Counting unordered rooted trees by internal vertices off a longest root-to-leaf path. Extending Ma and Zhang's proof of Wu's conjectures",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-24T15:10:21.706432145Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "oeis-a358587-unordered-rooted-trees"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "oeis-a358587-unordered-rooted-trees",
+  "revision": 1,
+  "problem_ids": [
+    "oeis-a358587-unordered-rooted-trees"
+  ],
+  "topic": "Unordered rooted trees with a fixed number of internal vertices outside a longest root-to-leaf path",
+  "title": "Counting unordered rooted trees by internal vertices off a longest root-to-leaf path. Extending Ma and Zhang's proof of Wu's conjectures",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "By separating the tallest child subtree, we extend Ma and Zhang's proof (28 November 2026, Corollary 2) of Wu's generating function and recurrence conjectures for OEIS A358587 (revision 14, Formula, 15 April 2024) from one internal vertex off a longest root-to-leaf path to any fixed number d ≥ 0. For each fixed d, the joint series by size and internal count is rational. Weighting each internal vertex by y>0 gives a pole of order d+1 at 1/(1+y). At y=1 the number of unordered rooted trees of size n in this class is asymptotic to 2^n n^d/(4^{d+1}d!).",
+  "summary": "For each fixed number d of internal vertices off a longest root-to-leaf path, we derive a rational joint series and its leading coefficient asymptotic for every positive internal weight. The case d = 1 recovers Ma and Zhang’s formulas for Wu’s conjectures. A358587.result proves the ordinary series, initial values and recurrence for this case.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/cd297835c8f120bd3243a281614c8ea8eb2c141f/D5/S3/Combinatorics/UnorderedTrees/A358587.lean#L271"
+}

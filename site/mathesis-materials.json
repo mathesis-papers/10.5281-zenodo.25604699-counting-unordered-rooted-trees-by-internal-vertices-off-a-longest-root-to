@@ -1,0 +1,14 @@
+{
+  "doi": null,
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25604699-counting-unordered-rooted-trees-by-internal-vertices-off-a-longest-root-to/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25604699-counting-unordered-rooted-trees-by-internal-vertices-off-a-longest-root-to/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25604699-counting-unordered-rooted-trees-by-internal-vertices-off-a-longest-root-to",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25604699-counting-unordered-rooted-trees-by-internal-vertices-off-a-longest-root-to/",
+  "slides": [],
+  "version": 1,
+  "visualizations": [],
+  "work": "oeis-a358587-unordered-rooted-trees"
+}

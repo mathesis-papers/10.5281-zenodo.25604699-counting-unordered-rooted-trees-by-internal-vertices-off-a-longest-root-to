@@ -1,0 +1,7 @@
+# Counting unordered rooted trees by internal vertices off a longest root-to-leaf path. Extending Ma and Zhang's proof of Wu's conjectures
+
+Haobo Ma and Wenlin Zhang. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Run `tectonic note.tex` with Tectonic 0.17.0 or run `pdflatex note.tex` twice. The bibliography is in the source. Theorem 1 (every fixed positive internal weight) and equation (3) have written proofs. The linked [A358587.result](https://github.com/the-omega-institute/trureturing/blob/cd297835c8f120bd3243a281614c8ea8eb2c141f/D5/S3/Combinatorics/UnorderedTrees/A358587.lean#L271) proves the ordinary formula, initial values and recurrence.
+
+Run `python3 verify.py` with Python 3.9 or later. Compare its output with verification.txt. Each tree is a sorted multiset of smaller child trees, ordered by size and then tuple order. This enumerates each unordered class once by induction. The program computes heights and internal counts directly through 12 vertices and checks the two terms of (3) by binomial expansion. For (1) it counts side forests by removing a fresh root, and compares the convolution with the direct counts for every eligible triple. The boundary examples check that two longest branches can tie at height d+2. Finally it compares the signed recurrence with Andrew Howroyd's [table](https://oeis.org/A358587/b358587.txt) at sizes 1 through 200. The table's SHA-256 digest binds all 200 pairs in their original two-column format with LF endings.
